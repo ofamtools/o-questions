@@ -8,8 +8,6 @@ import (
 )
 
 const (
-	Version      = "0.2.0"
-	version      = Version
 	Namespace    = "question"
 	decisionNoun = "decision"
 )

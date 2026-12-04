@@ -91,7 +91,7 @@ func hostProjectsFrom(ctx context.Context, source string) ([]hostProject, error)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
-	b, e := exec.CommandContext(ctx, "mtm", "project", "list").Output()
+	b, e := exec.CommandContext(ctx, "mtm", "project", "list", "--json").Output()
 	if e != nil {
 		return nil, fmt.Errorf("project.source %s: %w", source, e)
 	}
@@ -123,7 +123,7 @@ func hostProjectsFrom(ctx context.Context, source string) ([]hostProject, error)
 func hostRows(ctx context.Context, noun string, cli []string) ([]map[string]any, error) {
 	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
-	b, e := exec.CommandContext(ctx, "mtm", append([]string{noun, "list"}, cli...)...).Output()
+	b, e := exec.CommandContext(ctx, "mtm", append(append([]string{noun, "list"}, cli...), "--json")...).Output()
 	if e != nil {
 		return nil, e
 	}
